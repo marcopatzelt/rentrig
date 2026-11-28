@@ -1,8 +1,10 @@
 # Recipe: Blender (Cycles) render on rented GPUs
 
-Typical numbers (Nov 2026): a laptop CPU needs about 85 s per frame of a real scene, one RTX 4090 about 20 s per frame
-and process (3 processes in parallel, about 12x faster). A 300-frame film: about 7 h on the laptop, about 35 min on one
-4090 for about 0.30 $. rentrig test (28 Nov 2026): setup 38 s, default cube 1920x1080 at 4096 samples in 21 s (OptiX).
+Numbers from one real scene (Nov 2026; a meadow, 2304x1296, 64 samples, about 1.5 million grass instances): one RTX 4090
+needs about 20 s per frame and process and runs 3 processes in parallel, so 300 frames took about 35 min (about
+0.26 $ at 0.44 $/h, calculated). A laptop CPU (Ryzen AI 9 HX 370) needed 85 s for one frame of it, so 300 frames would take about
+7 h (projected from that one frame, not measured). rentrig test (28 Nov 2026): Blender setup 38 s, the default cube at
+4096 samples in 21 s (OptiX).
 
 1. Estimate: minutes = frames x seconds per frame / (60 x processes x machines) + 10 min for start and setup.
 2. Rent: `rent --gpu RTX_4090 --minutes <estimate x 1.5> --cap <price x hours x 1.2>` (one call per machine).

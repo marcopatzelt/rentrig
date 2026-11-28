@@ -7,9 +7,9 @@ Not yet run end to end with rentrig: check the first steps with short `run` call
 1. Data: `train.jsonl`, one example per line: `{"messages": [{"role": "user", "content": "..."}, {"role": "assistant", "content": "..."}]}`.
    A few hundred good examples beat thousands of bad ones.
 2. Rent: `rent --gpu RTX_4090 --minutes 90 --cap 1.00`.
-3. Setup: `run <id> "pip install -q unsloth"` (a few minutes; it brings its own PyTorch); upload:
+3. Setup: `run <id> "pip install -q unsloth"` (it brings its own PyTorch); upload:
    `put <id> ./train.jsonl /root/`.
-4. Train (about 10-40 min for a few hundred examples):
+4. Train (no measured time yet: watch the first log lines and destroy if it is too slow for the cap):
    ```bash
    run <id> "cd /root && nohup python - > train.log 2>&1 <<'PY' &
    from unsloth import FastLanguageModel

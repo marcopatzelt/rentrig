@@ -1,10 +1,11 @@
 # Recipe: transcribe hours of audio with faster-whisper
 
-Typical numbers (Nov 2026): hundreds of podcast episodes on one RTX 4090 at about 0.46 $/h: 227 min for 1.76 $, plus
-two runs of about 2 h for about 0.90 $ each. rentrig test (28 Nov 2026): install and an 11 s clip with `tiny` in 17 s.
+Measured with rentrig (28 Nov 2026, one RTX 4090 at 0.381 $/h): 8 recordings, 3.7 h of audio, transcribed with
+large-v3-turbo in 127 s of GPU time (about 100 times real time). The whole machine, from rent to destroy, ran 5.5 min
+and cost 0.035 $ (SSH ready after 32 s; upload and `pip install faster-whisper` 1 min 40 s).
 
-1. Rent: `rent --gpu RTX_4090 --minutes <audio hours x 4 + 20> --cap <...>` (large-v3-turbo runs far faster than real
-   time).
+1. Rent: `rent --gpu RTX_4090 --minutes <audio hours x 4 + 20> --cap <...>` (generous: large-v3-turbo needs about
+   35 s of GPU time per hour of audio, plus the setup).
 2. Setup: `run <id> "pip install -q faster-whisper"`.
 3. Upload the audio (`put <id> ./audio /root/`) or download it on the machine (yt-dlp, URLs).
 4. Transcribe. faster-whisper needs the CUDA libraries from the image's pip packages on `LD_LIBRARY_PATH`, else it stops
